@@ -1,0 +1,74 @@
+/* Full-page antique background */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    /* Antique sushi background */
+    background-image: linear-gradient(rgb(0, 0, 0), rgba(85, 71, 71, 0.85));
+    background-color: rgb(38, 36, 36);
+    background-size: cover; /* have the image cover the entire background */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #f5f0f0;
+}
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.nav{
+    background-color: coral;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{
+    padding: 10px 30px;
+    letter-spacing: 2px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.navlinks{
+    float:right;
+    padding-right: 30px;
+    cursor:pointer;
+}
+
+/* Minimal stylesheet keeping only rules used by the current HTML/JS SPA.
+   Removed legacy/unused selectors to keep the file focused and small. */
+
+:root{
+    --coral-500: #ff6f61;
+    --coral-400: #ff8b7f;
+}
+
+/* small Tailwind-compatible helpers used in the HTML */
+.bg-coral-500{ background-color: var(--coral-500) !important; }
+.bg-coral-400{ background-color: var(--coral-400) !important; }
+.text-coral-500{ color: var(--coral-500) !important; }
+.text-coral-300{ color: #ffb3ad !important; }
+
+.nav-link{ color: #fff; text-decoration: none; padding: 0.25rem 0.5rem; border-radius: 4px; }
+.nav-link:hover{ background: rgba(255,255,255,0.06); }
+
+/* cart drawer transition (initial transform set inline in HTML) */
+#cart-drawer{ transition: transform 260ms ease-in-out; }
+
+/* keep body fonts consistent with system stack */
+body{ font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+.navborder:hover::after{
+
+    width: 100%;
+
+}
+

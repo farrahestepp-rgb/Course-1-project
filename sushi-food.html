@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sushi Galore — Responsive Menu</title>
+        <!-- Tailwind CDN for quick utility-first styling -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="sushi-food.css">
+    </head>
+    <body class="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-700 text-gray-100">
+        <nav class="bg-coral-600 text-white shadow-md">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center gap-4">
+                        <a href="#home" class="text-2xl font-bold">Sushi Galore</a>
+                        <div class="hidden md:flex items-center space-x-4">
+                            <a href="#home" class="nav-link">Home</a>
+                            <a href="#about" class="nav-link">About</a>
+                            <a href="#checkout" class="nav-link">Checkout</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div id="user-area" class="text-sm"></div>
+                        <button id="cart-btn" class="relative p-2 bg-transparent border border-white rounded-md hover:bg-white/10">
+                            <svg class="w-6 h-6 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center">0</span>
+                        </button>
+                        <button id="login-btn" class="px-3 py-1 border border-white rounded hover:bg-white/10">Login</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-6xl mx-auto p-4">
+            <!-- Routes (show/hide via JS) -->
+            <section id="home" class="route mt-6">
+                <header class="rounded-lg overflow-hidden bg-cover bg-center" style="background-image:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)), url('https://cdn.pixabay.com/photo/2020/04/04/15/07/sushi-5002639_1280.jpg')">
+                    <div class="p-10 text-center">
+                        <h1 class="text-4xl md:text-5xl font-extrabold">Welcome to Sushi Galore</h1>
+                        <p class="mt-2 text-lg">Fresh rolls, nigiri and chef specials — delivered to your door</p>
+                        <div class="mt-4"><a href="#" id="scroll-to-menu" class="inline-block bg-coral-500 hover:bg-coral-400 text-white px-4 py-2 rounded">Shop Menu</a></div>
+                    </div>
+                </header>
+
+                <section class="mt-8">
+                    <h2 class="text-2xl font-semibold mb-4">🍘 Roll / Hand Roll</h2>
+                    <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </section>
+
+                <section class="mt-12">
+                    <h2 class="text-2xl font-semibold mb-4">🌟 Special Rolls</h2>
+                    <div id="special-rolls" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </section>
+
+                <section class="mt-12">
+                    <h2 class="text-2xl font-semibold mb-4">🍣 Nigiri / Sashimi</h2>
+                    <div id="nigiri-sashimi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </section>
+            </section>
+
+            <section id="about" class="route hidden mt-8">
+                <div class="py-8">
+                    <h2 class="text-4xl font-extrabold mb-2">About Sushi Galore</h2>
+                    <div class="h-1 w-20 bg-coral-500 mb-6"></div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="overflow-hidden rounded-lg shadow-lg">
+                        <img src="https://theheirloompantry.co/wp-content/uploads/2022/03/alaska-sushi-roll-ingredients-the-heirloom-pantry.jpg" alt="sushi" class="w-full h-96 object-cover hover:scale-105 transition-transform duration-300"/>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-gray-800 p-6 rounded-lg border-l-4 border-coral-500">
+                            <h3 class="text-xl font-bold mb-3 text-coral-300">Our Story</h3>
+                            <p class="text-gray-200 leading-relaxed">Welcome to Sushi Galore — an adventure of fresh flavors from the sea. We use freshly sourced ingredients and traditional techniques to craft rolls, nigiri and specials that bring a taste of Japan to your plate. Every piece is crafted with care and passion.</p>
+                        </div>
+                        <div class="bg-gray-800 p-6 rounded-lg border-l-4 border-coral-500">
+                            <h3 class="text-xl font-bold mb-3 text-coral-300">Visit Us</h3>
+                            <p class="text-gray-200 leading-relaxed mb-3"><strong>📍 Address:</strong> <a href="https://www.google.com/maps/search/?api=1&query=123+Sushiville+Road,+New+Castle,+MA" target="_blank" rel="noopener" class="text-coral-300 hover:text-blue-400 hover:underline hover:decoration-blue-400">123 Sushiville Road, New Castle, MA</a></p>
+                            <p class="text-gray-200 leading-relaxed"><strong>📞 Phone:</strong> <a href="tel:(123)-456-7890" class="text-coral-300 hover:underline">(123)-456-7890</a></p>
+                        </div>
+                        <div class="bg-gradient-to-r from-coral-500 to-coral-400 p-6 rounded-lg text-white">
+                            <p class="text-lg font-semibold">🍣 Ready to order?</p>
+                            <a href="#home" class="inline-block mt-3 bg-white text-coral-500 px-4 py-2 rounded font-semibold hover:bg-gray-100 transition">Browse Our Menu</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="checkout" class="route hidden mt-8">
+                <h2 class="text-2xl font-semibold mb-4">Checkout</h2>
+                <div id="checkout-area" class="bg-gray-800 p-6 rounded"></div>
+            </section>
+
+            <section id="login" class="route hidden mt-8">
+                <div class="max-w-md mx-auto bg-gray-800 p-6 rounded">
+                    <h2 class="text-xl font-semibold mb-4">Login</h2>
+                    <form id="login-form" class="space-y-4">
+                        <input type="email" id="login-email" placeholder="Email" required class="w-full p-2 rounded bg-gray-900" />
+                        <input type="password" id="login-password" placeholder="Password" required class="w-full p-2 rounded bg-gray-900" />
+                        <div class="flex items-center justify-between">
+                            <button class="bg-coral-500 px-4 py-2 rounded" type="submit">Sign in</button>
+                            <a href="#register" class="text-sm text-coral-300">Create an account</a>
+                        </div>
+                        <p id="login-error" class="text-red-400 text-sm"></p>
+                    </form>
+                </div>
+            </section>
+
+            <section id="register" class="route hidden mt-8">
+                <div class="max-w-md mx-auto bg-gray-800 p-6 rounded">
+                    <h2 class="text-xl font-semibold mb-4">Register</h2>
+                    <form id="register-form" class="space-y-4">
+                        <input type="text" id="reg-name" placeholder="Full name" required class="w-full p-2 rounded bg-gray-900" />
+                        <input type="email" id="reg-email" placeholder="Email" required class="w-full p-2 rounded bg-gray-900" />
+                        <input type="password" id="reg-password" placeholder="Password" required class="w-full p-2 rounded bg-gray-900" />
+                        <div class="flex items-center justify-between">
+                            <button class="bg-coral-500 px-4 py-2 rounded" type="submit">Create account</button>
+                            <a href="#login" class="text-sm text-coral-300">Already have an account?</a>
+                        </div>
+                        <p id="register-error" class="text-red-400 text-sm"></p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Cart modal/drawer -->
+                <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full sm:w-96 bg-gray-900 shadow-lg transform translate-x-full transition-transform z-50">
+                <div class="p-4 flex items-center justify-between border-b border-gray-700">
+                    <h3 class="text-lg font-semibold">Your Cart</h3>
+                    <button id="close-cart" class="px-2 py-1">Close</button>
+                </div>
+                <div id="cart-items" class="p-4 space-y-4 overflow-auto h-[70vh]"></div>
+                <div class="p-4 border-t border-gray-700">
+                    <div class="flex justify-between mb-4"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+                    <div class="flex gap-2">
+                        <button id="clear-cart" class="flex-1 bg-red-600 px-4 py-2 rounded">Clear</button>
+                        <button id="proceed-checkout" class="flex-1 bg-coral-500 px-4 py-2 rounded">Checkout</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Scroll to top button -->
+        <button id="scroll-to-top" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-coral-500 hover:bg-coral-400 text-white rounded-full p-3 shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-40" title="Scroll to top">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+        </button>
+
+        <footer class="mt-12 bg-coral-600 text-white p-6">
+            <div class="max-w-6xl mx-auto text-center">
+                <p class="font-semibold">Sushi Galore</p>
+                <p>123 Sushiville Road, New Castle, MA • (123)-456-7890</p>
+            </div>
+        </footer>
+
+        <script>
+            // Simple SPA routing by hash
+            const routes = ['home','about','checkout','login','register'];
+            function showRoute(route){
+                routes.forEach(r=>{
+                    const el = document.getElementById(r);
+                    if(!el) return;
+                    el.classList.toggle('hidden', r !== route);
+                });
+            }
+            function navTo(hash){
+                location.hash = hash;
+            }
+            function handleHash(){
+                const hash = location.hash.replace('#','') || 'home';
+                if(!routes.includes(hash)) return showRoute('home');
+                showRoute(hash);
+            }
+            window.addEventListener('hashchange', handleHash);
+            handleHash();
+
+            // Products data with images
+            const products = [
+                {id:1,name:'Tamago Roll',price:10.99,desc:'Sweet egg roll',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:2,name:'Avocado Roll',price:10.99,desc:'Fresh avocado',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:3,name:'California Roll',price:12.99,desc:'Classic',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:4,name:'Alaskan Roll',price:15.99,desc:'Salmon & avocado',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:5,name:'Spicy Tuna Roll',price:9.99,desc:'Kick',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:6,name:'Rainbow Roll',price:19.99,desc:'Assorted sashimi topping',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:7,name:'Shrimp Tempura Roll',price:15.99,desc:'Crunchy',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:8,name:'Salmon Nigiri',price:6.99,desc:'Fresh salmon',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+            ];
+
+            // Special Rolls data
+            const specialRolls = [
+                {id:30,name:'Pink Lady Roll',price:18.99,desc:'Chef special with pink sauce',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop'},
+                {id:31,name:'Rainbow Roll',price:19.99,desc:'Assorted sashimi on top',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop'},
+                {id:32,name:'Phoenix Roll',price:17.99,desc:'Spicy & smoky',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop'},
+                {id:33,name:'Crazy Eel Roll',price:16.99,desc:'Eel + crunchy toppings',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop'},
+                {id:34,name:'Black and Gold Roll',price:20.99,desc:'Premium toppings',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop'},
+                {id:35,name:'Angel Roll',price:15.99,desc:'Light & delicate',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop'},
+            ];
+
+            // Nigiri / Sashimi data
+            const nigiriSashimi = [
+                {id:40,name:'Tuna Nigiri',price:5.99,desc:'Tuna over rice',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+                {id:41,name:'Salmon Nigiri',price:6.99,desc:'Salmon over rice',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=300&fit=crop'},
+                {id:42,name:'Yellowtail Nigiri',price:7.99,desc:'Yellowtail over rice',img:'https://images.unsplash.com/photo-1604149490776-04b78a3fb77b?w=400&h=300&fit=crop'},
+                {id:43,name:'Shrimp Nigiri',price:4.99,desc:'Shrimp over rice',img:'https://images.unsplash.com/photo-1564489551778-20e56ab2c245?w=400&h=300&fit=crop'},
+                {id:44,name:'Eel Nigiri',price:8.99,desc:'Eel over rice',img:'https://images.unsplash.com/photo-1617196034236-eb1663bb4b14?w=400&h=300&fit=crop'},
+                {id:45,name:'Octopus Nigiri',price:6.99,desc:'Octopus over rice',img:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop'},
+            ];
+
+            // Render products with hover image preview
+            function renderProducts(){
+                const container = document.getElementById('products');
+                container.innerHTML = '';
+                products.forEach(p=>{
+                    const card = document.createElement('div');
+                    card.className = 'bg-gray-800 p-4 rounded shadow relative product-card group';
+                    card.innerHTML = `<h3 class="font-semibold">${p.name}</h3><p class="text-sm text-gray-400">${p.desc}</p><div class="mt-3 flex items-center justify-between"><strong>$${p.price.toFixed(2)}</strong><button data-id="${p.id}" class="add-to-cart bg-coral-500 px-3 py-1 rounded hover:bg-coral-400">Add</button></div><img src="${p.img}" alt="${p.name}" class="product-hover-img absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-full w-48 h-48 object-cover rounded shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 mb-2" />`;
+                    container.appendChild(card);
+                });
+            }
+            renderProducts();
+
+            // Render special rolls with hover image preview
+            function renderSpecialRolls(){
+                const container = document.getElementById('special-rolls');
+                if(!container) return;
+                container.innerHTML = '';
+                specialRolls.forEach(p=>{
+                    const card = document.createElement('div');
+                    card.className = 'bg-gradient-to-br from-gray-800 to-gray-700 p-4 rounded shadow relative product-card group';
+                    card.innerHTML = `<h3 class="font-semibold text-coral-300">${p.name}</h3><p class="text-sm text-gray-400">${p.desc}</p><div class="mt-3 flex items-center justify-between"><strong>$${p.price.toFixed(2)}</strong><button data-id="${p.id}" class="add-to-cart bg-coral-500 px-3 py-1 rounded hover:bg-coral-400">Add</button></div><img src="${p.img}" alt="${p.name}" class="product-hover-img absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-full w-48 h-48 object-cover rounded shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 mb-2" />`;
+                    container.appendChild(card);
+                });
+            }
+            renderSpecialRolls();
+
+            // Render Nigiri/Sashimi with hover image preview
+            function renderNigiriSashimi(){
+                const container = document.getElementById('nigiri-sashimi');
+                if(!container) return;
+                container.innerHTML = '';
+                nigiriSashimi.forEach(p=>{
+                    const card = document.createElement('div');
+                    card.className = 'bg-gray-800 p-4 rounded shadow relative product-card group';
+                    card.innerHTML = `<h3 class="font-semibold">${p.name}</h3><p class="text-sm text-gray-400">${p.desc}</p><div class="mt-3 flex items-center justify-between"><strong>$${p.price.toFixed(2)}</strong><button data-id="${p.id}" class="add-to-cart bg-coral-500 px-3 py-1 rounded hover:bg-coral-400">Add</button></div><img src="${p.img}" alt="${p.name}" class="product-hover-img absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-full w-48 h-48 object-cover rounded shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50 mb-2" />`;
+                    container.appendChild(card);
+                });
+            }
+            renderNigiriSashimi();
+
+            // Cart logic stored in localStorage
+            const CART_KEY = 'sushi_cart_v1';
+            function getCart(){
+                return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+            }
+            function saveCart(cart){
+                localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            }
+            function addToCart(id){
+                // Check all product arrays
+                let product = products.find(p=>p.id===+id);
+                if(!product) product = specialRolls.find(p=>p.id===+id);
+                if(!product) product = nigiriSashimi.find(p=>p.id===+id);
+                if(!product) return;
+                const cart = getCart();
+                const item = cart.find(i=>i.id===product.id);
+                if(item) item.qty += 1; else cart.push({id:product.id,name:product.name,price:product.price,qty:1});
+                saveCart(cart);
+                updateCartUI();
+            }
+            function removeFromCart(id){
+                let cart = getCart();
+                cart = cart.filter(i=>i.id!==+id);
+                saveCart(cart);
+                updateCartUI();
+            }
+            function clearCart(){
+                localStorage.removeItem(CART_KEY);
+                updateCartUI();
+            }
+            function cartTotal(){
+                const cart = getCart();
+                return cart.reduce((s,i)=>s + i.price * i.qty, 0);
+            }
+
+            // UI: attach add-to-cart handlers
+            document.addEventListener('click', (e)=>{
+                if(e.target.matches('.add-to-cart')){
+                    const btn = e.target;
+                    const id = btn.dataset.id;
+                    addToCart(id);
+                    // quick visual feedback
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Added!';
+                    btn.classList.add('bg-green-500','hover:bg-green-400');
+                    btn.classList.remove('bg-coral-500','hover:bg-coral-400');
+                    btn.disabled = true;
+                    setTimeout(()=>{
+                        btn.textContent = originalText;
+                        btn.classList.remove('bg-green-500','hover:bg-green-400');
+                        btn.classList.add('bg-coral-500','hover:bg-coral-400');
+                        btn.disabled = false;
+                    }, 900);
+                }
+            });
+
+            // Cart drawer toggles
+            const cartDrawer = document.getElementById('cart-drawer');
+            const cartBtn = document.getElementById('cart-btn');
+            const closeCart = document.getElementById('close-cart');
+            cartBtn.addEventListener('click', ()=>cartDrawer.style.transform='translateX(0)');
+            closeCart.addEventListener('click', ()=>cartDrawer.style.transform='translateX(100%)');
+
+            // update cart items UI
+            function updateCartUI(){
+                const itemsEl = document.getElementById('cart-items');
+                const cartCount = document.getElementById('cart-count');
+                const totalEl = document.getElementById('cart-total');
+                const cart = getCart();
+                cartCount.textContent = cart.reduce((s,i)=>s+i.qty,0);
+                itemsEl.innerHTML = '';
+                if(cart.length===0){ itemsEl.innerHTML = '<p class="text-gray-400">Cart is empty</p>'; totalEl.textContent = '$0.00'; return; }
+                cart.forEach(i=>{
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-4';
+                    row.innerHTML = `<div><div class="font-semibold">${i.name}</div><div class="text-sm text-gray-400">$${i.price.toFixed(2)} × ${i.qty}</div></div><div class="flex gap-2"><button data-id="${i.id}" class="decrease px-2 py-1 bg-gray-700 rounded">-</button><button data-id="${i.id}" class="increase px-2 py-1 bg-gray-700 rounded">+</button><button data-id="${i.id}" class="remove px-2 py-1 bg-red-600 rounded">✕</button></div>`;
+                    itemsEl.appendChild(row);
+                });
+                totalEl.textContent = '$' + cartTotal().toFixed(2);
+            }
+            updateCartUI();
+
+            document.getElementById('cart-items').addEventListener('click', (e)=>{
+                if(e.target.matches('.remove')){
+                    removeFromCart(e.target.dataset.id);
+                } else if(e.target.matches('.increase')){
+                    const id = +e.target.dataset.id; const cart = getCart(); const it = cart.find(x=>x.id===id); if(it){ it.qty++; saveCart(cart); updateCartUI(); }
+                } else if(e.target.matches('.decrease')){
+                    const id = +e.target.dataset.id; const cart = getCart(); const it = cart.find(x=>x.id===id); if(it){ it.qty = Math.max(1,it.qty-1); saveCart(cart); updateCartUI(); }
+                }
+            });
+
+            document.getElementById('clear-cart').addEventListener('click', clearCart);
+            document.getElementById('proceed-checkout').addEventListener('click', ()=>{ closeCart.click(); navTo('checkout'); renderCheckout(); });
+
+            // Simple auth (localStorage) — not secure, demo only
+            const USERS_KEY = 'sushi_users_v1';
+            function getUsers(){ return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
+            function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+            function registerUser(name,email,password){
+                const users = getUsers();
+                if(users.find(x=>x.email===email)) return {ok:false,msg:'Email already registered'};
+                users.push({name,email,password}); saveUsers(users); return {ok:true};
+            }
+            function loginUser(email,password){
+                const users = getUsers();
+                const u = users.find(x=>x.email===email && x.password===password);
+                if(!u) return {ok:false,msg:'Invalid credentials'};
+                localStorage.setItem('sushi_session', JSON.stringify({email:u.email,name:u.name}));
+                return {ok:true,user:u};
+            }
+            function logout(){ localStorage.removeItem('sushi_session'); updateUserArea(); }
+            function session(){ return JSON.parse(localStorage.getItem('sushi_session')|| 'null'); }
+            function updateUserArea(){
+                const area = document.getElementById('user-area');
+                const s = session();
+                const loginBtn = document.getElementById('login-btn');
+                if(s){ area.innerHTML = `<span class="hidden sm:inline">Hi, ${s.name}</span> <button id=logout class="ml-2 px-2 py-1 border rounded">Logout</button>`; loginBtn.classList.add('hidden'); document.getElementById('logout')?.addEventListener('click', ()=>{ logout(); }); }
+                else{ area.innerHTML = ''; loginBtn.classList.remove('hidden'); }
+            }
+            updateUserArea();
+
+            // login/register handlers
+            document.getElementById('login-btn').addEventListener('click', ()=>navTo('login'));
+            document.getElementById('login-form')?.addEventListener('submit', (e)=>{
+                e.preventDefault();
+                const email = document.getElementById('login-email').value.trim();
+                const pass = document.getElementById('login-password').value.trim();
+                const res = loginUser(email,pass);
+                if(!res.ok){ document.getElementById('login-error').textContent = res.msg; return; }
+                updateUserArea(); navTo('home');
+            });
+            document.getElementById('register-form')?.addEventListener('submit', (e)=>{
+                e.preventDefault();
+                const name = document.getElementById('reg-name').value.trim();
+                const email = document.getElementById('reg-email').value.trim();
+                const pass = document.getElementById('reg-password').value.trim();
+                const res = registerUser(name,email,pass);
+                if(!res.ok){ document.getElementById('register-error').textContent = res.msg; return; }
+                // auto-login
+                loginUser(email,pass); updateUserArea(); navTo('home');
+            });
+
+            // Checkout rendering
+            function renderCheckout(){
+                const area = document.getElementById('checkout-area');
+                const cart = getCart();
+                const s = session();
+                if(!area) return;
+                if(cart.length===0){ area.innerHTML = '<p class="text-gray-400">Your cart is empty. Add items to checkout.</p>'; return; }
+                if(!s){ area.innerHTML = '<p class="text-yellow-300">Please <a href="#login" class="underline">log in</a> to complete your order.</p>'; return; }
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 p-4 rounded space-y-2">
+                            ${cart.map(i=>`<div class="flex justify-between"><div>${i.name} × ${i.qty}</div><div>$${(i.price*i.qty).toFixed(2)}</div></div>`).join('')}
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded">Total: <strong>$${cartTotal().toFixed(2)}</strong></div>
+                        <form id="place-order" class="bg-gray-800 p-4 rounded space-y-3">
+                            <input required placeholder="Shipping address" id="ship-addr" class="w-full p-2 rounded bg-gray-900" />
+                            <input required placeholder="Phone" id="ship-phone" class="w-full p-2 rounded bg-gray-900" />
+                            <div class="flex gap-2"><button class="bg-coral-500 px-4 py-2 rounded" type="submit">Place Order</button><button id="cancel-order" class="bg-red-600 px-4 py-2 rounded" type="button">Cancel</button></div>
+                        </form>
+                    </div>
+                `;
+                document.getElementById('place-order').addEventListener('submit', (e)=>{
+                    e.preventDefault();
+                    const addr = document.getElementById('ship-addr').value;
+                    clearCart();
+                    area.innerHTML = `<div class=\"p-6 bg-green-800 rounded\"><h3 class=\"font-semibold\">Order placed!</h3><p>We'll ship to: ${addr}</p></div>`;
+                });
+                document.getElementById('cancel-order').addEventListener('click', ()=>{ navTo('home'); });
+            }
+            // helpers to make coral color available in tailwind classes via inline CSS variable mapping
+            (function exposeCoral(){
+                document.documentElement.style.setProperty('--coral-500','#ff6f61');
+                // add a tiny helper so we can reference with bg-coral-500 in className (we used classes, but Tailwind CDN doesn't know custom names — fallback used inline style class earlier). Keep as CSS fallback.
+            })();
+
+            // small helpers
+            document.getElementById('scroll-to-menu').addEventListener('click', (e)=>{ e.preventDefault(); document.getElementById('products').scrollIntoView({behavior:'smooth'}); });
+
+            // Scroll to top button functionality
+            const scrollTopBtn = document.getElementById('scroll-to-top');
+            window.addEventListener('scroll', ()=>{
+                if(window.scrollY > 300){
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                }
+            });
+            scrollTopBtn.addEventListener('click', ()=>{
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+
+            // initial UI update
+            updateCartUI();
+        </script>
+    </body>
+</html>
